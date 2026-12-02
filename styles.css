@@ -1,5 +1,5 @@
 /*
-  VOZ: laboratorio de noche en Navidad, cálido y cuidado.
+  VOZ: regalos científicos, laboratorio de noche en Navidad, cálido y cuidado.
   IDEA: una poyata real que se va llenando de objetos-regalo.
   IMAGEN: escena con materiales (resina, cristal, acero) y luz.
   COLOR: azul petróleo de noche, luz cálida, rojo de lazo como acento.
@@ -300,6 +300,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
   color: #fff; text-align: left;
 }
 .app-icono { flex: none; width: 1.05cqw; height: 1.05cqw; border-radius: .26cqw; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: .62cqw; color: #fff; background: linear-gradient(135deg, #ff8a5c, #e2483d 50%, #7a3cff); box-shadow: inset 0 .05cqw 0 rgba(255, 255, 255, .4); }
+.app-icono.chat { background: linear-gradient(#5be07f, #1faa52); padding: .14cqw; }
+.app-icono.chat svg { width: 100%; height: 100%; }
 .notif-texto { min-width: 0; flex: 1; }
 .notif-cabeza { display: flex; justify-content: space-between; gap: .3cqw; font-size: .44cqw; line-height: 1.2; }
 .notif-cabeza b { font-weight: 700; }
@@ -415,11 +417,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 .escarcha-puerta { position: absolute; inset: 0; background: radial-gradient(60% 25% at 50% 100%, rgba(210, 238, 255, .9), transparent 70%), radial-gradient(40% 20% at 0 0, rgba(210, 238, 255, .7), transparent 70%); opacity: .8; }
 .tirador { position: absolute; right: 1.2cqw; top: 28%; width: 1cqw; height: 13cqw; border-radius: 1cqw; background: linear-gradient(90deg, #6c7a82, #e3e9ec 45%, #8a979e); box-shadow: -.3cqw .4cqw .7cqw rgba(0, 0, 0, .35); }
 .pegatina { position: absolute; left: 1.4cqw; top: 1.8cqw; font-family: var(--mono); font-weight: 700; font-size: 1.1cqw; color: #fff; background: #2e7fd0; padding: .2cqw .7cqw; border-radius: .25cqw; box-shadow: 0 .1cqw .2cqw rgba(0, 0, 0, .3); }
-.lazo-congelador {
-  position: absolute; left: 46%; top: 38%; width: 7.5cqw; height: 5.5cqw; transform: translate(-50%, -50%);
-  filter: drop-shadow(0 .4cqw .5cqw rgba(0, 0, 0, .35));
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 50'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff6b5e'/%3E%3Cstop offset='1' stop-color='%23b52a22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M35 22 C20 4 4 8 8 22 C10 32 26 30 35 22Z' fill='url(%23a)'/%3E%3Cpath d='M35 22 C50 4 66 8 62 22 C60 32 44 30 35 22Z' fill='url(%23a)'/%3E%3Cpath d='M33 24 L22 46 L29 42 L32 48 L35 26Z M37 24 L48 46 L41 42 L38 48 L35 26Z' fill='%23a3241d'/%3E%3Cellipse cx='35' cy='23' rx='5' ry='5.5' fill='%23e2483d'/%3E%3Cpath d='M14 14 C20 10 26 12 30 18' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
-}
 .rejilla { height: 2.2cqw; margin: 0 .7cqw .6cqw; border-radius: .2cqw; background: repeating-linear-gradient(90deg, #2a3439 0 .25cqw, #6f7c83 .25cqw .55cqw); opacity: .8; }
 .vaho { position: absolute; bottom: 3cqw; width: 5cqw; height: 2.4cqw; background: rgba(230, 245, 255, .45); border-radius: 50%; filter: blur(.8cqw); animation: vaho 6s ease-out infinite; pointer-events: none; }
 .vaho.v1 { left: -1.6cqw; } .vaho.v2 { left: 0; animation-delay: 2s; } .vaho.v3 { left: -.8cqw; animation-delay: 4s; }

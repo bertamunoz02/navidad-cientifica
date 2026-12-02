@@ -28,6 +28,8 @@
 //    enlace      (todos) web donde usar el código · (resto) enlace al formulario de Tally
 //    estado      "abierto" (por defecto) · "agotado" · "resuelto"
 //    ganador     (sorteo, reto) texto a mostrar cuando esté resuelto
+//    remitente, app ("chat"), aviso, avisoAbierto  (movil) quién escribe, icono de chat
+//                y texto de la notificación en la pantalla
 //    curiosidad  nota científica relacionada con el regalo y la pregunta.
 //                Si hay pregunta, se muestra al acertar (sirve de explicación).
 // ─────────────────────────────────────────────────────────────
@@ -40,22 +42,26 @@ window.REGALOS = [
     tipo: "agotar",
     titulo: "250 invitaciones para Instinct",
     de: "Instinct",
-    descripcion: "Te ha llegado una invitación para Instinct. Hay 250 y se reparten por orden de llegada hasta que se acaben. Para pedir la tuya, antes tienes que acertar la pregunta.",
+    remitente: "Instinct",
+    app: "chat",
+    aviso: "¡Hola! Tengo una invitación para ti.",
+    avisoAbierto: "Tu invitación ya está desbloqueada.",
+    descripcion: "Instinct es una asistente de inteligencia artificial que vive en tu WhatsApp. Tenemos 250 invitaciones para empezar a usarla, y se reparten por orden de llegada hasta que se acaben. Para pedir la tuya, acierta antes esta pregunta.",
     plazas: 250,
     quedan: 250,
     contador: "",
     pregunta: {
-      texto: "En 2024, el Premio Nobel de Química reconoció a una inteligencia artificial capaz de…",
+      texto: "En 2024, los creadores de una inteligencia artificial ganaron el Premio Nobel de Química. ¿Qué hace esa IA?",
       opciones: [
-        "Secuenciar un genoma humano completo en minutos",
-        "Predecir la forma 3D de una proteína a partir de su secuencia",
-        "Leer en tiempo real la actividad de miles de neuronas",
-        "Diseñar antibióticos nuevos sin pasar por el laboratorio"
+        "Lee el ADN de una persona y detecta sus enfermedades",
+        "Predice la forma 3D de una proteína a partir de su secuencia",
+        "Diseña medicamentos nuevos sin necesidad de probarlos",
+        "Simula cómo se comunican las neuronas del cerebro"
       ],
       correcta: 1
     },
     enlace: "",
     estado: "abierto",
-    curiosidad: "Es AlphaFold, de Google DeepMind. Demis Hassabis y John Jumper compartieron medio Nobel por ella (la otra mitad fue para David Baker, por diseñar proteínas por ordenador). AlphaFold ha predicho la estructura de más de 200 millones de proteínas, casi todas las conocidas. Antes, resolver una sola en el laboratorio podía llevar años."
+    curiosidad: "Se llama AlphaFold y es de Google DeepMind. Sus creadores, Demis Hassabis y John Jumper, compartieron el Nobel con David Baker, premiado por diseñar proteínas por ordenador. AlphaFold ha predicho la estructura de más de 200 millones de proteínas, casi todas las conocidas. Antes, descifrar una sola en el laboratorio podía llevar años."
   }
 ];

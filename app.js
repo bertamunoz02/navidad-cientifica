@@ -15,6 +15,8 @@
 
   const LAZO = `<svg class="lazo" viewBox="0 0 70 50" aria-hidden="true"><g stroke="#17293a" stroke-width="2" stroke-linejoin="round"><path d="M35 22 C20 4 4 8 8 22 C10 32 26 30 35 22Z" fill="#e2483d"/><path d="M35 22 C50 4 66 8 62 22 C60 32 44 30 35 22Z" fill="#e2483d"/><path d="M33 24 L22 46 L29 42 L32 48 L35 26Z M37 24 L48 46 L41 42 L38 48 L35 26Z" fill="#c0362d"/><circle cx="35" cy="23" r="5" fill="#ff6b5e"/></g></svg>`;
 
+  const ICONO_CHAT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-4.9 0-8.8 3.4-8.8 7.6 0 2.4 1.3 4.5 3.3 5.9l-.8 3.5 3.7-2.1c.8.2 1.7.3 2.6.3 4.9 0 8.8-3.4 8.8-7.6S16.9 3.5 12 3.5z" fill="#fff"/><circle cx="8" cy="11.1" r="1.3" fill="#1faa52"/><circle cx="12" cy="11.1" r="1.3" fill="#1faa52"/><circle cx="16" cy="11.1" r="1.3" fill="#1faa52"/></svg>`;
+
   // ── utilidades ──────────────────────────────
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -179,6 +181,7 @@
     if (est.clave === "agotado") return `<strong>Invitaciones agotadas.</strong> ¡Gracias por participar!`;
     if (est.fin) return `Este regalo ya ha terminado.`;
     const cuenta = r._quedan != null ? ` Quedan <strong>${num(r._quedan)}</strong>${r.plazas ? ` de ${num(r.plazas)}` : ""}.` : "";
+    if (r.aviso) return `${esc(aciertos.has(r.id) ? (r.avisoAbierto || r.aviso) : r.aviso)}${cuenta}`;
     if (aciertos.has(r.id)) return `Tu invitación te espera.${cuenta}`;
     return `Tienes una invitación esperando.${cuenta}`;
   }
@@ -200,9 +203,9 @@
               <span class="fecha-movil">${esc(fecha)}</span>
               <span class="hora-movil">${d.getHours()}:${dosDig(d.getMinutes())}</span>
               <span class="notif">
-                <span class="app-icono">${esc((r.de || "?").trim().charAt(0).toUpperCase())}</span>
+                <span class="app-icono${r.app === "chat" ? " chat" : ""}">${r.app === "chat" ? ICONO_CHAT : esc((r.de || "?").trim().charAt(0).toUpperCase())}</span>
                 <span class="notif-texto">
-                  <span class="notif-cabeza"><b>${esc(r.de || "Regalo")}</b><span>ahora</span></span>
+                  <span class="notif-cabeza"><b>${esc(r.remitente || r.de || "Regalo")}</b><span>ahora</span></span>
                   <p>${textoNotificacion(r)}</p>
                 </span>
               </span>
@@ -537,7 +540,7 @@
       const r = regalos.find(x => x.id === t.dataset.compartir);
       const url = `${location.origin}${location.pathname}#r-${r.id}`;
       if (navigator.share) {
-        try { await navigator.share({ title: "La poyata de Navidad", text: `Regalo en la poyata: ${r.titulo}`, url }); return; } catch { /* sigue */ }
+        try { await navigator.share({ title: "Regalos científicos", text: `Regalo científico: ${r.titulo}`, url }); return; } catch { /* sigue */ }
       }
       aviso(await copiar(url) ? "Enlace copiado" : url);
     } else if (t.matches("[data-abrir]")) {
