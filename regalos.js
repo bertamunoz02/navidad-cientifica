@@ -26,6 +26,7 @@
 //                Si la pones, hay que acertar para ver el botón del formulario.
 //    cierre      (agotar, sorteo, reto) último día para participar, "AAAA-MM-DD"
 //    enlace      (todos) web donde usar el código · (resto) enlace al formulario de Tally
+//    textoBoton  (opcional) texto del botón que lleva al enlace
 //    estado      "abierto" (por defecto) · "agotado" · "resuelto"
 //    ganador     (sorteo, reto) texto a mostrar cuando esté resuelto
 //    remitente, app ("chat"), aviso, avisoAbierto  (movil) quién escribe, icono de chat
@@ -60,7 +61,8 @@ window.REGALOS = [
       ],
       correcta: 1
     },
-    enlace: "",
+    enlace: "https://app.instinct.com/invite?t=conbdebiologia&preview=whatsapp",
+    textoBoton: "Activar mi invitación",
     estado: "abierto",
     curiosidad: "Se llama AlphaFold y es de Google DeepMind. Sus creadores, Demis Hassabis y John Jumper, compartieron el Nobel con David Baker, premiado por diseñar proteínas por ordenador. AlphaFold ha predicho la estructura de más de 200 millones de proteínas, casi todas las conocidas. Antes, descifrar una sola en el laboratorio podía llevar años."
   }

@@ -318,12 +318,12 @@
   function premioHTML(r) {
     const textos = { agotar: "Pedir mi invitación", sorteo: "Participar en el sorteo", reto: "Participar en el sorteo", todos: "Ir a usarlo" };
     const pie = {
-      agotar: `<p class="dato">Por orden de llegada. El formulario se cierra solo cuando se acaban.${r.cierre ? ` Como muy tarde, el <b>${fechaBonita(r.cierre)}</b>.` : ""}</p>`,
+      agotar: `<p class="dato">Por orden de llegada, hasta que se acaben.${r.cierre ? ` Como muy tarde, el <b>${fechaBonita(r.cierre)}</b>.` : ""}</p>`,
       sorteo: r.cierre ? `<p class="dato">Puedes participar hasta el <b>${fechaBonita(r.cierre)}</b> (incluido).</p>` : "",
       reto: `<p class="dato">Sorteo entre quienes acierten${r.cierre ? `, hasta el <b>${fechaBonita(r.cierre)}</b> (incluido)` : ""}.</p>`,
       todos: ""
     };
-    return `${boton(r.enlace, textos[r.tipo])}${pie[r.tipo]}
+    return `${boton(r.enlace, esc(r.textoBoton || textos[r.tipo]))}${pie[r.tipo]}
       ${r.curiosidad && r.pregunta && typeof r.pregunta === "object" ? `<div class="nota" style="margin:14px 0 0"><b>Nota de laboratorio</b>${esc(r.curiosidad)}</div>` : ""}`;
   }
 
