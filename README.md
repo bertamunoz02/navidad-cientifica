@@ -27,6 +27,15 @@ Regalos sorpresa de ciencia hasta Reyes. Cada vez que publicas un regalo, aparec
 - Para **sorteos y retos**: en *Settings → Close form* activa *Close on a date* con la misma fecha que `cierre`.
 - Pega la URL pública del formulario en `enlace`. Mientras esté vacío, el botón aparecerá como "enlace próximamente".
 
+### Pregunta para desbloquear
+
+Si un regalo tiene `pregunta: { texto, opciones, correcta }`, el botón del formulario solo aparece al acertar. La `curiosidad` se muestra entonces como explicación, así que puede hablar de la respuesta. Es un filtro para jugar, no una barrera de seguridad: el enlace al formulario está en este repo público.
+
+### Contador de "quedan X"
+
+- **Manual:** actualiza `quedan` en `regalos.js` cuando quieras. Con `quedan: 0` aparece como agotado.
+- **Automático (opcional):** conecta el formulario de Tally a Google Sheets (*Integrations → Google Sheets*). En esa hoja, añade una pestaña `Contador` con una sola celda, `=MAX(0; 250 - CONTARA(Respuestas!A2:A))` (ajusta el nombre de la pestaña de respuestas). Publica **solo esa pestaña** en *Archivo → Compartir → Publicar en la web → CSV* y pega la URL en `contador`. Las respuestas no se publican.
+
 ### Cuando termine un regalo
 
 - Plazas agotadas: `estado: "agotado"`
