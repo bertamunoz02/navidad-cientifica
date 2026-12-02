@@ -9,7 +9,7 @@
   <meta property="og:description" content="Regalos sorpresa de ciencia hasta Reyes: invitaciones, descuentos, sorteos y retos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,8 +24,19 @@
     <p class="pista-movil">Desliza para ver todo el laboratorio →</p>
     <div class="lab-scroll">
       <section class="lab" id="lab" aria-label="Poyata del laboratorio con los regalos">
+        <div class="lab-textura" aria-hidden="true"></div>
+
         <svg class="luces" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 6 Q125 50 250 8 Q375 50 500 8 Q625 50 750 8 Q875 50 1000 6" fill="none" stroke="#0c1c26" stroke-width="2"/>
+          <defs>
+            <radialGradient id="cristal" cx="35%" cy="30%" r="70%">
+              <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+              <stop offset=".35" stop-color="#fff" stop-opacity=".2"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="halo" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+          </defs>
+          <g id="halos"></g>
+          <path d="M0 6 Q125 50 250 8 Q375 50 500 8 Q625 50 750 8 Q875 50 1000 6" fill="none" stroke="#08131a" stroke-width="2.2"/>
           <g id="bombillas"></g>
         </svg>
 
@@ -33,14 +44,23 @@
           <div class="pared">
             <button class="protocolo" type="button" data-abrir="dlg-protocolo">
               <span class="pinza" aria-hidden="true"></span>
-              <span class="protocolo-titulo">PROTOCOLO</span>
-              <span class="protocolo-lineas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="protocolo-cta">Cómo funciona</span>
+              <span class="protocolo-papel">
+                <span class="protocolo-titulo">PROTOCOLO</span>
+                <span class="protocolo-lineas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="protocolo-cta">Cómo funciona</span>
+              </span>
             </button>
             <div class="cartel" aria-hidden="true">
-              <span>⚠</span> No dejar regalos sin abrir
+              <span class="cartel-icono">!</span>
+              <span>No dejar regalos<br>sin abrir</span>
             </div>
-            <div class="reloj" aria-hidden="true"><span class="aguja h"></span><span class="aguja m"></span></div>
+            <div class="reloj" aria-hidden="true">
+              <span class="esfera"></span>
+              <span class="aguja h" id="aguja-h"></span>
+              <span class="aguja m" id="aguja-m"></span>
+              <span class="aguja s" id="aguja-s"></span>
+              <span class="eje"></span>
+            </div>
           </div>
           <div id="filas"></div>
           <div class="muebles" aria-hidden="true">
@@ -52,21 +72,32 @@
         </div>
 
         <div class="columna-congelador" aria-hidden="true">
-          <div class="ventana"><div class="nieve" id="nieve"></div><span class="marco-v"></span><span class="marco-h"></span></div>
+          <div class="ventana">
+            <div class="cielo"></div>
+            <div class="ciudad"></div>
+            <div class="nieve lejos" id="nieve-lejos"></div>
+            <div class="nieve cerca" id="nieve-cerca"></div>
+            <div class="escarcha"></div>
+            <span class="marco-v"></span><span class="marco-h"></span>
+            <span class="alfeizar"></span>
+          </div>
           <div class="congelador">
             <div class="panel">
               <span class="display">−80 °C</span>
               <span class="led"></span>
             </div>
             <div class="puerta-congelador">
-              <span class="lazo-congelador"></span>
+              <span class="escarcha-puerta"></span>
               <span class="pegatina">ULT</span>
+              <span class="lazo-congelador"></span>
               <span class="tirador"></span>
             </div>
-            <span class="vaho v1"></span><span class="vaho v2"></span>
+            <span class="rejilla"></span>
+            <span class="vaho v1"></span><span class="vaho v2"></span><span class="vaho v3"></span>
           </div>
         </div>
         <div class="suelo" aria-hidden="true"></div>
+        <div class="motas" id="motas" aria-hidden="true"></div>
       </section>
     </div>
 
@@ -74,9 +105,9 @@
       <h2 id="titulo-dinamicas">Cuatro formas de llevarte algo</h2>
       <ul>
         <li><span class="chip chip-todos">Para todos</span><p>El código está dentro. Cógelo y úsalo antes de que caduque.</p></li>
-        <li><span class="chip chip-agotar">Hasta agotar</span><p>Plazas limitadas. Rellena el formulario: se cierra cuando se acaban.</p></li>
+        <li><span class="chip chip-agotar">Hasta agotar</span><p>Plazas limitadas, por orden de llegada. Verás cuántas quedan.</p></li>
         <li><span class="chip chip-sorteo">Sorteo</span><p>Apúntate antes del cierre. Ganador al azar, anunciado aquí mismo.</p></li>
-        <li><span class="chip chip-reto">Reto</span><p>Una pregunta de biología. Sorteo entre quienes acierten.</p></li>
+        <li><span class="chip chip-reto">Reto</span><p>Una pregunta de ciencia. Sorteo entre quienes acierten.</p></li>
       </ul>
     </section>
   </main>
@@ -94,19 +125,20 @@
 
   <!-- Protocolo / bases -->
   <dialog id="dlg-protocolo" class="ficha ficha-protocolo" aria-labelledby="protocolo-titulo">
-    <div class="ficha-banda banda-protocolo"><span>PROTOCOLO</span><button class="cerrar" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="ficha-banda banda-protocolo"><span>Protocolo</span><button class="cerrar" type="button" aria-label="Cerrar">✕</button></div>
     <div class="ficha-cuerpo">
       <h2 id="protocolo-titulo">Cómo funciona</h2>
       <ol class="pasos">
-        <li>De vez en cuando aparece un objeto nuevo en la poyata. Los que llevan lazo aún no los has abierto.</li>
+        <li>De vez en cuando aparece un objeto nuevo en la poyata. Los que aún no has abierto te avisan: vibran, brillan o llevan lazo.</li>
         <li>Púlsalo para ver qué hay dentro y cómo conseguirlo.</li>
-        <li>Cada regalo tiene su propia dinámica (para todos, hasta agotar, sorteo o reto) y sus propias fechas.</li>
+        <li>Cada regalo tiene su propia dinámica (para todos, hasta agotar, sorteo o reto) y sus propias fechas. Algunos piden acertar una pregunta antes.</li>
       </ol>
       <h3>Bases</h3>
       <ul class="bases">
         <li>Participar es gratis y no exige comprar nada.</li>
-        <li>En los regalos <strong>hasta agotar</strong>, las plazas se adjudican por orden de llegada al formulario hasta completarlas.</li>
-        <li>En los <strong>sorteos</strong> y <strong>retos</strong>, el ganador se elige al azar entre las participaciones válidas recibidas antes del cierre (en los retos, solo las respuestas correctas). Se permite una participación por persona y regalo.</li>
+        <li>En los regalos <strong>hasta agotar</strong>, las plazas se adjudican por orden de llegada al formulario hasta completarlas. El contador de la web es orientativo; manda el número de respuestas recibidas.</li>
+        <li>En los <strong>sorteos</strong> y <strong>retos</strong>, el ganador se elige al azar entre las participaciones válidas recibidas antes del cierre (en los retos, solo las respuestas correctas).</li>
+        <li>Una participación por persona y regalo.</li>
         <li>Los ganadores se publican en esta página y se les contacta por email. Si en 7 días no hay respuesta, el premio pasa a un suplente.</li>
         <li>Los premios los aportan las entidades colaboradoras indicadas en cada regalo, con sus propias condiciones de uso.</li>
         <li>Los datos de los formularios se usan solo para gestionar el regalo y se borran al terminar la campaña, salvo que marques que quieres recibir novedades.</li>

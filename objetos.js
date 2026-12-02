@@ -6,6 +6,37 @@ const LINEA = 'stroke="#17293a" stroke-width="2.5" stroke-linejoin="round" strok
 const VIDRIO = '#dcf1f7';
 
 window.OBJETOS = {
+  // El móvil se dibuja en HTML/CSS (pantalla viva, hora real, notificación);
+  // aquí solo está el icono pequeño de la ficha.
+  movil: {
+    nombre: "Teléfono móvil",
+    html: true,
+    svg: `
+      <defs>
+        <linearGradient id="mv-marco" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#eef1f3"/><stop offset=".35" stop-color="#8e959c"/>
+          <stop offset=".7" stop-color="#d0d5d9"/><stop offset="1" stop-color="#6a7178"/>
+        </linearGradient>
+        <radialGradient id="mv-a" cx=".2" cy=".15" r=".7"><stop offset="0" stop-color="#6a46e0"/><stop offset="1" stop-color="#6a46e0" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mv-b" cx=".95" cy=".6" r=".6"><stop offset="0" stop-color="#0fb5a6"/><stop offset="1" stop-color="#0fb5a6" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mv-c" cx=".3" cy="1" r=".6"><stop offset="0" stop-color="#e2483d"/><stop offset="1" stop-color="#e2483d" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="30" y="6" width="60" height="128" rx="12" fill="url(#mv-marco)"/>
+      <rect x="32.5" y="8.5" width="55" height="123" rx="10" fill="#030405"/>
+      <rect x="35" y="11" width="50" height="118" rx="8" fill="#0b1033"/>
+      <rect x="35" y="11" width="50" height="118" rx="8" fill="url(#mv-a)"/>
+      <rect x="35" y="11" width="50" height="118" rx="8" fill="url(#mv-b)"/>
+      <rect x="35" y="11" width="50" height="118" rx="8" fill="url(#mv-c)"/>
+      <rect x="52" y="14" width="16" height="5" rx="2.5" fill="#000"/>
+      <text x="60" y="40" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#fff">12:00</text>
+      <rect x="38" y="52" width="44" height="16" rx="5" fill="#fff" fill-opacity=".25"/>
+      <rect x="41" y="55" width="9" height="9" rx="2.5" fill="#e2483d"/>
+      <rect x="53" y="56" width="22" height="2.6" rx="1.3" fill="#fff" fill-opacity=".9"/>
+      <rect x="53" y="61" width="16" height="2.2" rx="1.1" fill="#fff" fill-opacity=".6"/>
+      <rect x="50" y="125" width="20" height="1.6" rx=".8" fill="#fff" fill-opacity=".75"/>
+      <path d="M35 60 L60 11 L72 11 L35 90 Z" fill="#fff" fill-opacity=".08"/>`
+  },
+
   gradilla: {
     nombre: "Gradilla de tubos",
     svg: `
