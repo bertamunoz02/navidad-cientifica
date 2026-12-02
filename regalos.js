@@ -19,7 +19,8 @@
 //    codigo      (todos) el código de descuento
 //    caduca      (todos) último día válido, "AAAA-MM-DD"
 //    plazas      (agotar) cuántas hay en total
-//    quedan      (agotar) cuántas quedan; actualízalo cuando quieras
+//    quedan      (agotar, opcional) cuántas quedan; si no lo pones, la web solo dice
+//                "hay X, hasta agotar" sin contar. Con 0 aparece como agotado.
 //    contador    (agotar, opcional) URL CSV publicada de Google Sheets con el número
 //                de plazas que quedan; si existe, la web la lee sola (ver README)
 //    pregunta    (opcional) { texto, opciones: [...], correcta: índice empezando en 0 }
@@ -49,8 +50,6 @@ window.REGALOS = [
     avisoAbierto: "Tu invitación ya está desbloqueada.",
     descripcion: "Instinct es una asistente de inteligencia artificial que vive en tu WhatsApp. Tenemos 250 invitaciones para empezar a usarla, y se reparten por orden de llegada hasta que se acaben. Para pedir la tuya, acierta antes esta pregunta.",
     plazas: 250,
-    quedan: 250,
-    contador: "",
     pregunta: {
       texto: "En 2024, los creadores de una inteligencia artificial ganaron el Premio Nobel de Química. ¿Qué hace esa IA?",
       opciones: [

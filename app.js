@@ -49,7 +49,7 @@
       numero: i + 1,
       tipo: TIPOS[r.tipo] ? r.tipo : "todos",
       objeto: window.OBJETOS[r.objeto] ? r.objeto : window.ORDEN_OBJETOS[i % window.ORDEN_OBJETOS.length],
-      _quedan: r.estado === "agotado" ? 0 : (r.quedan ?? r.plazas ?? null)
+      _quedan: r.estado === "agotado" ? 0 : (r.quedan ?? null)
     }));
 
   const abiertos = leer(CLAVE_ABIERTOS);
@@ -180,7 +180,7 @@
     const est = estadoDe(r);
     if (est.clave === "agotado") return `<strong>Invitaciones agotadas.</strong> ¡Gracias por participar!`;
     if (est.fin) return `Este regalo ya ha terminado.`;
-    const cuenta = r._quedan != null ? ` Quedan <strong>${num(r._quedan)}</strong>${r.plazas ? ` de ${num(r.plazas)}` : ""}.` : "";
+    const cuenta = r._quedan != null ? ` Quedan <strong>${num(r._quedan)}</strong>${r.plazas ? ` de ${num(r.plazas)}` : ""}.` : (r.plazas ? ` Hay <strong>${num(r.plazas)}</strong>, hasta agotar.` : "");
     if (r.aviso) return `${esc(aciertos.has(r.id) ? (r.avisoAbierto || r.aviso) : r.aviso)}${cuenta}`;
     if (aciertos.has(r.id)) return `Tu invitación te espera.${cuenta}`;
     return `Tienes una invitación esperando.${cuenta}`;
@@ -289,6 +289,12 @@
 
   function existenciasHTML(r, est) {
     if (r.plazas == null) return "";
+    if (r._quedan == null && est.clave !== "agotado") {
+      return `<div class="bloque existencias" data-quedan="${r.plazas}">
+        <span class="cifra">${reducido ? num(r.plazas) : "0"}</span>
+        <span class="de-total">invitaciones en total.<br><b>Cuando se acaben, se acabaron.</b></span>
+      </div>`;
+    }
     const q = est.clave === "agotado" ? 0 : (r._quedan ?? r.plazas);
     const pct = Math.max(0, Math.min(100, (q / r.plazas) * 100));
     return `<div class="bloque existencias" data-quedan="${q}" data-pct="${pct.toFixed(1)}">
@@ -448,7 +454,8 @@
     const b = $(".existencias", dlg);
     if (!b) return;
     const q = Number(b.dataset.quedan), pct = b.dataset.pct;
-    $(".tubo-liquido", b).style.width = `${pct}%`;
+    const liq = $(".tubo-liquido", b);
+    if (liq) liq.style.width = `${pct}%`;
     const cifra = $(".cifra", b);
     if (reducido) { cifra.textContent = num(q); return; }
     const t0 = performance.now(), dur = 1300;
