@@ -484,7 +484,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 .dato b { color: var(--tinta); }
 
 /* contador de existencias */
-.existencias { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: end; }
+.existencias { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; }
 .existencias .cifra { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: .9; font-variant-numeric: tabular-nums; color: var(--tinta); }
 .existencias .de-total { font-size: 14px; color: #55687a; padding-bottom: 4px; }
 .existencias .de-total b { color: var(--tinta); }
